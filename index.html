@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aqib's Futuristic Portfolio</title>
+  <style>
+    /* ==== GLOBAL RESET ==== */
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {font-family:"Segoe UI",sans-serif; background:#0a0a0f; color:#eee; overflow-x:hidden; scroll-behavior:smooth;}
+    h1,h2,h3 {color:#00f5ff; text-shadow:0 0 8px #0ff;}
+    p {line-height:1.6; color:#ccc;}
+    a {color:#00f5ff; text-decoration:none;}
+    section {padding:100px 20px; min-height:100vh; position:relative;}
+    
+    /* ==== NAVBAR ==== */
+    nav {position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:15px 40px;background:rgba(0,0,20,0.85);backdrop-filter:blur(8px);z-index:1000;}
+    nav .logo {font-weight:bold;font-size:1.3em;color:#00f5ff;text-shadow:0 0 6px #0ff;}
+    nav ul {list-style:none;display:flex;gap:20px;}
+    nav ul li a {padding:8px 12px;border-radius:6px;transition:0.3s;}
+    nav ul li a:hover {background:#00f5ff;color:#0a0a0f;}
+    
+    /* ==== HERO ==== */
+    #home {display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+    #home h1 {font-size:3em; animation:typewriter 3s steps(20) 1 normal both;}
+    @keyframes typewriter {from{width:0;overflow:hidden;} to{width:100%;}}
+    #home p {max-width:600px;margin-top:20px;}
+    
+    /* ==== GRID / CARDS ==== */
+    .grid {display:grid;gap:25px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+    .card {background:rgba(255,255,255,0.05);border:1px solid rgba(0,255,255,0.2);border-radius:16px;padding:20px;transition:all .4s;box-shadow:0 0 10px rgba(0,255,255,0.1);}
+    .card:hover {transform:translateY(-8px) scale(1.02); box-shadow:0 0 25px #00f5ff;}
+    .card img {border-radius:12px;margin-bottom:15px;}
+    
+    /* ==== PORTFOLIO FILTER ==== */
+    .filters {text-align:center;margin-bottom:30px;}
+    .filters button {margin:6px;padding:10px 18px;background:rgba(0,255,255,0.1);border:1px solid #00f5ff;color:#00f5ff;cursor:pointer;border-radius:25px;transition:0.3s;}
+    .filters button.active,.filters button:hover {background:#00f5ff;color:#0a0a0f;}
+    
+    /* ==== MODAL ==== */
+    .modal {position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:2000;}
+    .modal-content {background:#111;padding:30px;border-radius:16px;max-width:600px;max-height:80vh;overflow:auto;color:#eee;animation:fadeIn .4s;}
+    .modal-close {float:right;cursor:pointer;font-size:1.4em;color:#00f5ff;}
+    @keyframes fadeIn {from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+    
+    /* ==== CODE BLOCKS ==== */
+    pre {background:#111;border:1px solid #00f5ff;padding:15px;border-radius:10px;overflow-x:auto;}
+    code {color:#0ff;}
+    
+    /* ==== FORM ==== */
+    form {display:grid;gap:15px;margin-top:20px;}
+    input,textarea {padding:12px;border-radius:10px;border:1px solid #00f5ff;background:#0a0a0f;color:#eee;}
+    input:focus,textarea:focus {outline:none;box-shadow:0 0 10px #00f5ff;}
+    button.submit {padding:12px;border:none;border-radius:10px;background:#00f5ff;color:#0a0a0f;cursor:pointer;font-weight:bold;}
+    button.submit:hover {background:#0ff;}
+    
+    /* ==== FOOTER ==== */
+    footer {text-align:center;padding:30px;background:#000;}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Aqib's Portfolio</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#backend">Back-end</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  
+  <!-- HOME -->
+  <section id="home">
+    <h1>Hi, I'm Aqib 🚀</h1>
+    <p>Futuristic Back-end Developer with strong Front-end skills, crafting performant, scalable, and sleek digital experiences.</p>
+  </section>
+  
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I design and build scalable systems, futuristic user interfaces, and powerful APIs.</p>
+    <div class="grid">
+      <div class="card"><h3>Skills</h3><p>Node.js, Express, PostgreSQL, MongoDB, Docker, React, APIs, Cloud</p></div>
+      <div class="card"><h3>Experience</h3><p>4+ years building full-stack apps with futuristic UI and robust back-ends.</p></div>
+      <div class="card"><h3>Education</h3><p>BSc Computer Science</p></div>
+    </div>
+  </section>
+  
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="frontend">Frontend</button>
+      <button data-filter="backend">Backend</button>
+    </div>
+    <div class="grid" id="portfolio-grid">
+      <div class="card" data-category="frontend">
+        <img src="https://source.unsplash.com/400x300/?futuristic,website" alt="proj1">
+        <h3>Landing Page</h3>
+        <p>Animated futuristic landing page with glowing neon design.</p>
+      </div>
+      <div class="card" data-category="backend">
+        <img src="https://source.unsplash.com/400x300/?server,code" alt="proj2">
+        <h3>REST API</h3>
+        <p>Secure API service with JWT authentication and Postgres integration.</p>
+      </div>
+      <div class="card" data-category="frontend">
+        <img src="https://source.unsplash.com/400x300/?dashboard" alt="proj3">
+        <h3>Admin Dashboard</h3>
+        <p>Interactive futuristic dashboard with charts and data insights.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- BACKEND -->
+  <section id="backend">
+    <h2>Back-end Development</h2>
+    <p>Here’s an example of my back-end work:</p>
+    <pre><code>
+// Example Express API
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.get('/api/hello',(req,res)=>{
+  res.json({msg:"Hello from Aqib's futuristic API"});
+});
+
+app.listen(PORT,()=>console.log(`Server running on port ${PORT}`));
+    </code></pre>
+  </section>
+  
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Let’s create futuristic projects together ✨</p>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="submit">Send</button>
+    </form>
+    <p id="form-status"></p>
+  </section>
+  
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Aqib. Futuristic Portfolio. All rights reserved.</p>
+  </footer>
+  
+  <!-- MODAL -->
+  <div class="modal" id="project-modal">
+    <div class="modal-content">
+      <span class="modal-close" id="modal-close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  
+  <!-- JS -->
+  <script>
+    // Portfolio filter
+    const filterBtns=document.querySelectorAll('.filters button');
+    const cards=document.querySelectorAll('#portfolio-grid .card');
+    filterBtns.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        filterBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f=btn.dataset.filter;
+        cards.forEach(c=>{
+          c.style.display=(f==='all'||c.dataset.category===f)?'block':'none';
+        });
+      });
+    });
+    
+    // Modal logic
+    const modal=document.getElementById('project-modal');
+    const modalBody=document.getElementById('modal-body');
+    const modalClose=document.getElementById('modal-close');
+    document.querySelectorAll('#portfolio-grid .card').forEach(card=>{
+      card.addEventListener('click',()=>{
+        modal.style.display='flex';
+        modalBody.innerHTML=card.innerHTML;
+      });
+    });
+    modalClose.onclick=()=>modal.style.display='none';
+    window.onclick=(e)=>{if(e.target==modal) modal.style.display='none';};
+    
+    // Contact form
+    const form=document.getElementById('contact-form');
+    const status=document.getElementById('form-status');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      status.textContent='Sending...';
+      setTimeout(()=>{status.textContent='Message sent! (simulated)';form.reset();},1000);
+    });
+    
+    // Scroll reveal
+    const revealElements=document.querySelectorAll('.card, section h2, section p');
+    window.addEventListener('scroll',()=>{
+      const trigger=window.innerHeight*0.9;
+      revealElements.forEach(el=>{
+        const top=el.getBoundingClientRect().top;
+        if(top<trigger){el.style.transition='1s';el.style.transform='translateY(0)';el.style.opacity=1;}
+      });
+    });
+    revealElements.forEach(el=>{el.style.opacity=0;el.style.transform='translateY(50px)';});
+  </script>
+</body>
+</html>
